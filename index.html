@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutabaah Siswa — MTsN 3 Kab. Gorontalo</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --soft: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,.14);
+    }
+    .header-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: .2px; }
+    .brand p { margin: 2px 0 0; font-size: .82rem; opacity: .92; }
+    .nav { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    button {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: .86rem;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      transition: background .15s ease;
+    }
+    button:hover { background: var(--primary-dark); }
+    button.ghost {
+      background: rgba(255,255,255,.14);
+      border-color: rgba(255,255,255,.3);
+      color: #fff;
+    }
+    button.ghost.active { background: #fff; color: var(--primary-dark); }
+    button.secondary { background: #e2e8f0; color: var(--text); }
+    button.secondary:hover { background: #cbd5e1; }
+    button.accent { background: var(--accent); color: #fff; }
+    button.accent:hover { background: #b45309; }
+    button.danger { background: var(--danger); color: #fff; }
+    .badge {
+      display: inline-block;
+      background: #ef4444;
+      color: #fff;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: .72rem;
+      margin-left: 4px;
+    }
+    main { max-width: 1060px; margin: 18px auto; padding: 0 14px 48px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.04);
+    }
+    h2, h3 { margin-top: 0; color: var(--primary-dark); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin: 14px 0; }
+    .stat {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.35rem; color: var(--primary-dark); }
+    label { display: block; font-size: .82rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .92rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .status-bar {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: .85rem;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+    }
+    .status-bar.ok { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .status-bar.warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .status-bar.err { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+    .sholat-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--soft);
+    }
+    .choice-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .choice-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-size: .82rem;
+    }
+    .choice-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .kegiatan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 8px; }
+    .keg-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--soft);
+      font-size: .9rem;
+      cursor: pointer;
+    }
+    .keg-item input { width: auto; }
+    .cert {
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px;
+      background: linear-gradient(180deg, #f0fdfa, #ffffff);
+    }
+    .cert-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: .84rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; white-space: nowrap; }
+    .chat-box {
+      max-height: 320px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: var(--soft);
+      margin-bottom: 10px;
+    }
+    .msg { padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid #e2e8f0; margin-bottom: 8px; }
+    .msg-meta { font-size: .78rem; color: var(--muted); margin-bottom: 3px; }
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: .88rem;
+      z-index: 50;
+      display: none;
+      max-width: 90vw;
+      box-shadow: 0 6px 18px rgba(0,0,0,.22);
+    }
+    .hide { display: none; }
+    .small { font-size: .82rem; color: var(--muted); }
+    code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font-size: .84em; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-wrap">
+      <div class="brand">
+        <h1>Mutabaah Siswa</h1>
+        <p>MTsN 3 Kab. Gorontalo · Abdul Waris Mobonggi, S.Pd.I</p>
+      </div>
+      <div class="nav">
+        <button type="button" class="ghost active" id="tab-form" onclick="showTab('form')">Form Siswa</button>
+        <button type="button" class="ghost" id="tab-chat" onclick="showTab('chat')">
+          Obrolan <span class="badge hide" id="chatBadge">0</span>
+        </button>
+        <button type="button" class="ghost" id="tab-guru" onclick="showTab('guru')">Panel Wali Kelas</button>
+        <button type="button" class="ghost" id="btnReminder" onclick="toggleReminder()">
+          Pengingat: <span id="reminderLabel">Off</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: FORM SISWA -->
+    <section id="view-form">
+      <div class="card">
+        <div id="gasAlert" class="status-bar warn hide">
+          URL Google Apps Script (<code>GAS_URL</code>) belum diatur. Data sementara disimpan di perangkat ini.
+          Atur URL di tab <strong>Panel Wali Kelas</strong> atau langsung di dalam kode HTML.
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2 style="margin-bottom:2px;">Identitas &amp; Capaian Mutabaah</h2>
+            <p class="small" style="margin:0;">Antrean lokal aktif: <strong id="queueCount">0</strong> data belum terkirim.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="secondary" onclick="flushQueue()">Coba Kirim Ulang</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong id="stSholat">0/5</strong><span class="small">Total Sholat</span></div>
+          <div class="stat"><strong id="stJamaah">0/5</strong><span class="small">Berjamaah</span></div>
+          <div class="stat"><strong id="stKeg">0/5</strong><span class="small">Kegiatan</span></div>
+          <div class="stat"><strong id="stPoin">0</strong><span class="small">Poin Periode</span></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div>
+            <label for="tanggal">Tanggal</label>
+            <input type="date" id="tanggal" />
+          </div>
+          <div>
+            <label for="nama">Nama Siswa</label>
+            <input type="text" id="nama" placeholder="Contoh: Ahmad Fauzi" />
+          </div>
+          <div>
+            <label for="kelas">Kelas</label>
+            <select id="kelas">
+              <option value="7A">7A</option><option value="7B">7B</option><option value="7C">7C</option>
+              <option value="7D">7D</option><option value="7E">7E</option><option value="7F">7F</option>
+              <option value="7G">7G</option><option value="9">9</option>
+            </select>
+          </div>
+          <div>
+            <label for="periode">Periode</label>
+            <select id="periode">
+              <option value="Harian">Harian</option>
+              <option value="Mingguan (7 Hari)">Mingguan (7 Hari)</option>
+            </select>
+          </div>
+        </div>
+
+        <h3>1. Sholat Fardhu (Pilih Salah Satu per Waktu)</h3>
+        <div id="sholatList"></div>
+
+        <h3 style="margin-top:16px;">2. Kegiatan Ibadah &amp; Pembiasaan Harian</h3>
+        <div class="kegiatan-grid" id="kegiatanList"></div>
+
+        <div style="margin-top:14px;">
+          <label for="catatan">Catatan / Refleksi Singkat (Opsional)</label>
+          <textarea id="catatan" rows="2" placeholder="Contoh: Alhamdulillah sholat Subuh berjamaah."></textarea>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <button type="button" onclick="submitMutabaah()">Kirim Mutabaah</button>
+          <button type="button" class="secondary" onclick="resetForm()">Reset Form</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Kartu Apresiasi Mutabaah</h3>
+        <div class="cert">
+          <div class="cert-top">
+            <span>MTsN 3 Kab. Gorontalo · متابعة</span>
+            <span id="certDate">-</span>
+          </div>
+          <h4 id="certName" style="margin:10px 0 4px;font-size:1.2rem;">Belum ada data terkirim</h4>
+          <p id="certSummary" class="small" style="margin:0;">Kirim form di atas untuk menampilkan ringkasan apresiasi siswa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RUANG OBROLAN -->
+    <section id="view-chat" class="card hide">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;">Ruang Obrolan Wali Kelas &amp; Siswa</h2>
+          <p class="small" style="margin:0;">Tersimpan di tab <code>Obrolan</code> pada Google Sheet.</p>
+        </div>
+        <button type="button" class="secondary" onclick="loadChat(true)">Refresh Pesan</button>
+      </div>
+      <div id="chatStatus" class="status-bar hide"></div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label for="chatNama">Nama</label>
+          <input id="chatNama" placeholder="Nama siswa / Wali Kelas" />
+        </div>
+        <div>
+          <label for="chatKelas">Kelas</label>
+          <input id="chatKelas" value="7A" />
+        </div>
+        <div>
+          <label for="chatPengirim">Sebagai</label>
+          <select id="chatPengirim">
+            <option value="Siswa">Siswa</option>
+            <option value="Wali Kelas">Wali Kelas</option>
+          </select>
+        </div>
+      </div>
+      <div class="chat-box" id="chatBox"></div>
+      <div style="display:flex;gap:8px;">
+        <input id="chatPesan" placeholder="Tulis pesan singkat..." onkeydown="if(event.key==='Enter') sendChat()" />
+        <button type="button" onclick="sendChat()">Kirim</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: PANEL WALI KELAS -->
+    <section id="view-guru" class="card hide">
+      <div id="pinGate">
+        <h2>Masuk Panel Wali Kelas</h2>
+        <p class="small">PIN bawaan: <code>123456</code> (tersimpan di browser perangkat ini).</p>
+        <div style="display:flex;gap:8px;max-width:360px;flex-wrap:wrap;">
+          <input type="password" id="pinInput" placeholder="Masukkan PIN" onkeydown="if(event.key==='Enter') unlockGuru()" />
+          <button type="button" onclick="unlockGuru()">Masuk</button>
+        </div>
+      </div>
+
+      <div id="guruPanel" class="hide">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <h2 style="margin:0;">Rekap Mutabaah Siswa</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="secondary" onclick="loadRekap()">Refresh Sheet</button>
+            <button type="button" class="accent" onclick="exportCSV()">Ekspor CSV</button>
+            <button type="button" class="secondary" onclick="lockGuru()">Kunci</button>
+          </div>
+        </div>
+
+        <div id="rekapStatus" class="status-bar">Klik <strong>Refresh Sheet</strong> untuk menarik data terbaru dari Google Sheet.</div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label for="filterKelas">Filter Kelas</label>
+            <select id="filterKelas" onchange="renderRekap()">
+              <option value="">Semua Kelas</option>
+              <option value="7A">7A</option><option value="7B">7B</option><option value="7C">7C</option>
+              <option value="7D">7D</option><option value="7E">7E</option><option value="7F">7F</option>
+              <option value="7G">7G</option><option value="9">9</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterNama">Cari Nama</label>
+            <input id="filterNama" placeholder="Kosongkan untuk semua siswa..." oninput="renderRekap()" />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Sholat</th>
+                <th>Jamaah</th>
+                <th>Kegiatan</th>
+                <th>Rincian Sholat (Subuh–Isya)</th>
+                <th>Poin</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="rekapBody">
+              <tr><td colspan="9">Belum ada data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr style="margin:20px 0;border:0;border-top:1px solid var(--border);" />
+        <h3>Pengaturan URL Google Apps Script (GAS_URL)</h3>
+        <p class="small" style="margin-top:0;">Tempel URL Web App Apps Script (berakhiran <code>/exec</code>) di sini agar tidak perlu edit kode terus-menerus:</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+          <input id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:260px;" />
+          <button type="button" onclick="saveGasUrl()">Simpan URL</button>
+          <button type="button" class="secondary" onclick="testGasUrl()">Tes Koneksi</button>
+        </div>
+
+        <hr style="margin:20px 0;border:0;border-top:1px solid var(--border);" />
+        <h3>Pengaturan PIN Wali Kelas</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="password" id="newPinInput" placeholder="PIN baru (min. 4 digit)" style="max-width:220px;" />
+          <button type="button" onclick="changePin()">Simpan PIN Baru</button>
+          <button type="button" class="danger" onclick="resetPinDefault()">Reset PIN ke Default (123456)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI UTAMA — Bisa diisi di sini ATAU langsung dari Panel Wali Kelas
+    // =========================================================================
+    const DEFAULT_GAS_URL = 'ISI_URL_GOOGLE_APPS_SCRIPT_ANDA_DI_SINI';
+
+    const STORAGE_KEYS = {
+      gasUrl: 'mutabaah_gas_url_v2',
+      queue: 'mutabaah_queue_v2',
+      pin: 'mutabaah_guru_pin_v2',
+      chatSeen: 'mutabaah_chat_seen_v2',
+      totalPoin: 'mutabaah_total_poin_v2'
+    };
+    const DEFAULT_PIN = '123456';
+    const SHOLAT_TIMES = ['Subuh', 'Dzuhur', 'Ashar', 'Maghrib', 'Isya'];
+    const KEGIATAN_ITEMS = [
+      'Tilawah / Mengaji',
+      'Sholat Dhuha',
+      'Dzikir Pagi / Petang',
+      'Puasa Sunnah / Sedekah',
+      'Membantu Orang Tua'
+    ];
+
+    const state = {
+      sholat: { Subuh: 'Tidak', Dzuhur: 'Tidak', Ashar: 'Tidak', Maghrib: 'Tidak', Isya: 'Tidak' },
+      kegiatan: KEGIATAN_ITEMS.map(() => false),
+      rekapRows: [],
+      chatCount: 0,
+      reminderTimer: null
+    };
+
+    function getGasUrl() {
+      const saved = (localStorage.getItem(STORAGE_KEYS.gasUrl) || '').trim();
+      if (saved && saved.startsWith('http')) return saved;
+      if (DEFAULT_GAS_URL && DEFAULT_GAS_URL.startsWith('http')) return DEFAULT_GAS_URL;
+      return '';
+    }
+
+    function updateGasAlert() {
+      const url = getGasUrl();
+      document.getElementById('gasAlert').classList.toggle('hide', Boolean(url));
+      const inp = document.getElementById('gasUrlInput');
+      if (inp && url) inp.value = url;
+    }
+
+    function saveGasUrl() {
+      const val = document.getElementById('gasUrlInput').value.trim();
+      if (!val.startsWith('https://script.google.com/')) {
+        toast('URL harus diawali https://script.google.com/ dan diakhiri /exec');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.gasUrl, val);
+      updateGasAlert();
+      toast('URL Apps Script disimpan.');
+      loadRekap();
+    }
+
+    async function testGasUrl() {
+      const url = getGasUrl();
+      if (!url) {
+        setStatus('rekapStatus', 'err', 'URL Apps Script belum diisi.');
+        return;
+      }
+      setStatus('rekapStatus', 'warn', 'Menguji koneksi ke Google Apps Script...');
+      try {
+        const res = await fetch(`${url}?action=rekap`, { cache: 'no-store' });
+        const text = await res.text();
+        if (text.trim().startsWith('<')) {
+          setStatus('rekapStatus', 'err', 'Server mengembalikan halaman HTML/Login. Pastikan deployment diset: Who has access = Anyone.');
+          return;
+        }
+        const data = JSON.parse(text);
+        const count = Array.isArray(data.rows) ? data.rows.length : (Array.isArray(data) ? data.length : 0);
+        setStatus('rekapStatus', 'ok', `Koneksi berhasil! Terbaca ${count} baris dari Sheet.`);
+      } catch (err) {
+        setStatus('rekapStatus', 'err', `Gagal terhubung: ${err.message}`);
+      }
+    }
+
+    function setStatus(id, type, html) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `status-bar ${type}`;
+      el.innerHTML = html;
+      el.classList.remove('hide');
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.style.display = 'none'; }, 3400);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function showTab(name) {
+      ['form', 'chat', 'guru'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hide', t !== name);
+        document.getElementById('tab-' + t).classList.toggle('active', t === name);
+      });
+      if (name === 'chat') {
+        localStorage.setItem(STORAGE_KEYS.chatSeen, String(state.chatCount));
+        updateChatBadge();
+        loadChat(false);
+      }
+      if (name === 'guru') {
+        updateGasAlert();
+        if (!document.getElementById('guruPanel').classList.contains('hide')) {
+          loadRekap();
+        }
+      }
+    }
+
+    function buildFormControls() {
+      const sWrap = document.getElementById('sholatList');
+      sWrap.innerHTML = SHOLAT_TIMES.map(waktu => `
+        <div class="sholat-row">
+          <strong>${waktu}</strong>
+          <div class="choice-group">
+            ${['Tidak', 'Sendiri', 'Berjamaah'].map(opt => {
+              const pts = opt === 'Berjamaah' ? 15 : opt === 'Sendiri' ? 10 : 0;
+              return `<button type="button" class="choice-btn ${state.sholat[waktu] === opt ? 'active' : ''}"
+                onclick="setSholat('${waktu}','${opt}')">${opt} (${pts})</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const kWrap = document.getElementById('kegiatanList');
+      kWrap.innerHTML = KEGIATAN_ITEMS.map((item, idx) => `
+        <label class="keg-item">
+          <input type="checkbox" ${state.kegiatan[idx] ? 'checked' : ''} onchange="setKegiatan(${idx}, this.checked)" />
+          <span>${item} (10)</span>
+        </label>
+      `).join('');
+
+      if (!document.getElementById('tanggal').value) {
+        document.getElementById('tanggal').value = new Date().toISOString().slice(0, 10);
+      }
+      updateStats();
+      updateQueueBadge();
+      updateGasAlert();
+    }
+
+    function setSholat(waktu, val) {
+      state.sholat[waktu] = val;
+      buildFormControls();
+    }
+
+    function setKegiatan(idx, checked) {
+      state.kegiatan[idx] = checked;
+      updateStats();
+    }
+
+    function calcScores() {
+      let sholatCount = 0, jamaahCount = 0, sholatPts = 0;
+      SHOLAT_TIMES.forEach(w => {
+        const v = state.sholat[w];
+        if (v === 'Berjamaah') { sholatCount++; jamaahCount++; sholatPts += 15; }
+        else if (v === 'Sendiri') { sholatCount++; sholatPts += 10; }
+      });
+      const kegCount = state.kegiatan.filter(Boolean).length;
+      const poinPeriode = sholatPts + kegCount * 10;
+      return { sholatCount, jamaahCount, kegCount, poinPeriode };
+    }
+
+    function updateStats() {
+      const s = calcScores();
+      document.getElementById('stSholat').textContent = `${s.sholatCount}/5`;
+      document.getElementById('stJamaah').textContent = `${s.jamaahCount}/5`;
+      document.getElementById('stKeg').textContent = `${s.kegCount}/5`;
+      document.getElementById('stPoin').textContent = s.poinPeriode;
+    }
+
+    function getQueue() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.queue) || '[]'); } catch { return []; }
+    }
+
+    function setQueue(q) {
+      localStorage.setItem(STORAGE_KEYS.queue, JSON.stringify(q));
+      updateQueueBadge();
+    }
+
+    function updateQueueBadge() {
+      document.getElementById('queueCount').textContent = getQueue().length;
+    }
+
+    function buildPayload() {
+      const nama = document.getElementById('nama').value.trim();
+      const kelas = document.getElementById('kelas').value;
+      const tanggal = document.getElementById('tanggal').value;
+      const periode = document.getElementById('periode').value;
+      const catatan = document.getElementById('catatan').value.trim();
+      const s = calcScores();
+      const prevTotal = Number(localStorage.getItem(STORAGE_KEYS.totalPoin) || 0);
+      const totalPoin = prevTotal + s.poinPeriode;
+
+      const rincianSholat = SHOLAT_TIMES
+        .map(w => `${w}: ${state.sholat[w]}`)
+        .join(' | ');
+
+      return {
+        action: 'rekap',
+        timestamp: new Date().toISOString(),
+        tanggal,
+        nama,
+        kelas,
+        periode,
+        sholat: s.sholatCount,
+        jamaah: s.jamaahCount,
+        kegiatan: s.kegCount,
+        poinPeriode: s.poinPeriode,
+        totalPoin,
+        catatan,
+        subuh: state.sholat.Subuh,
+        dzuhur: state.sholat.Dzuhur,
+        ashar: state.sholat.Ashar,
+        maghrib: state.sholat.Maghrib,
+        isya: state.sholat.Isya,
+        rincianSholat
+      };
+    }
+
+    async function sendToGas(payload) {
+      const url = getGasUrl();
+      if (!url) throw new Error('GAS_URL belum diisi');
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    async function submitMutabaah() {
+      const payload = buildPayload();
+      if (!payload.nama) {
+        toast('Isi nama siswa terlebih dahulu.');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.totalPoin, String(payload.totalPoin));
+      renderCertificate(payload);
+
+      try {
+        await sendToGas(payload);
+        toast('Mutabaah terkirim ke Google Sheet.');
+      } catch {
+        const q = getQueue();
+        q.push(payload);
+        setQueue(q);
+        toast('Disimpan ke antrean lokal. Klik Coba Kirim Ulang saat online/URL sudah diatur.');
+      }
+    }
+
+    async function flushQueue() {
+      const q = getQueue();
+      if (!q.length) { toast('Tidak ada antrean lokal.'); return; }
+      const url = getGasUrl();
+      if (!url) { toast('Atur dulu GAS_URL di Panel Wali Kelas.'); return; }
+      const sisa = [];
+      for (const item of q) {
+        try { await sendToGas(item); } catch { sisa.push(item); }
+      }
+      setQueue(sisa);
+      toast(sisa.length ? `Sisa ${sisa.length} antrean belum terkirim.` : 'Semua antrean berhasil dikirim!');
+    }
+
+    function renderCertificate(p) {
+      const tgl = p.tanggal
+        ? new Date(p.tanggal + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+        : '-';
+      document.getElementById('certDate').textContent = tgl;
+      document.getElementById('certName').textContent = `${p.nama} · Kelas ${p.kelas}`;
+      document.getElementById('certSummary').textContent =
+        `Sholat ${p.sholat}/5 (Berjamaah ${p.jamaah}/5), Kegiatan ${p.kegiatan}/5, Poin ${p.poinPeriode} · ${p.rincianSholat}`;
+    }
+
+    function resetForm() {
+      document.getElementById('nama').value = '';
+      document.getElementById('catatan').value = '';
+      state.sholat = { Subuh: 'Tidak', Dzuhur: 'Tidak', Ashar: 'Tidak', Maghrib: 'Tidak', Isya: 'Tidak' };
+      state.kegiatan = KEGIATAN_ITEMS.map(() => false);
+      buildFormControls();
+    }
+
+    // OBROLAN & NOTIFIKASI
+    function playDing() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = 740;
+        gain.gain.value = 0.05;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
+      } catch {}
+    }
+
+    function updateChatBadge() {
+      const seen = Number(localStorage.getItem(STORAGE_KEYS.chatSeen) || 0);
+      const unread = Math.max(0, state.chatCount - seen);
+      const el = document.getElementById('chatBadge');
+      el.textContent = unread;
+      el.classList.toggle('hide', unread === 0);
+    }
+
+    async function loadChat(playIfNew) {
+      const url = getGasUrl();
+      if (!url) {
+        setStatus('chatStatus', 'warn', 'Atur URL Apps Script di Panel Wali Kelas untuk mengaktifkan obrolan.');
+        return;
+      }
+      try {
+        const res = await fetch(`${url}?action=chat`, { cache: 'no-store' });
+        const text = await res.text();
+        const data = JSON.parse(text);
+        if (!data.ok) {
+          setStatus('chatStatus', 'err', 'Gagal membaca tab Obrolan di Sheet.');
+          return;
+        }
+        document.getElementById('chatStatus').classList.add('hide');
+        const msgs = data.messages || [];
+        if (playIfNew && msgs.length > state.chatCount && state.chatCount > 0) playDing();
+        state.chatCount = msgs.length;
+
+        const box = document.getElementById('chatBox');
+        box.innerHTML = msgs.length
+          ? msgs.map(m => `
+              <div class="msg">
+                <div class="msg-meta"><strong>${esc(m.nama)}</strong> (${esc(m.kelas)}) · ${esc(m.pengirim)}</div>
+                <div>${esc(m.pesan)}</div>
+              </div>
+            `).join('')
+          : '<p class="small">Belum ada pesan.</p>';
+        box.scrollTop = box.scrollHeight;
+
+        if (!document.getElementById('view-chat').classList.contains('hide')) {
+          localStorage.setItem(STORAGE_KEYS.chatSeen, String(msgs.length));
+        }
+        updateChatBadge();
+      } catch {
+        setStatus('chatStatus', 'err', 'Tidak dapat mengambil pesan. Cek koneksi atau izin Apps Script.');
+      }
+    }
+
+    async function sendChat() {
+      const input = document.getElementById('chatPesan');
+      const pesan = input.value.trim();
+      if (!pesan) return;
+      const payload = {
+        action: 'chat',
+        timestamp: new Date().toISOString(),
+        nama: document.getElementById('chatNama').value.trim() || 'Wali Kelas',
+        kelas: document.getElementById('chatKelas').value.trim() || '7A',
+        pengirim: document.getElementById('chatPengirim').value,
+        pesan
+      };
+      try {
+        await sendToGas(payload);
+        input.value = '';
+        setTimeout(() => loadChat(false), 700);
+        toast('Pesan terkirim.');
+      } catch {
+        toast('Gagal mengirim pesan. Pastikan GAS_URL sudah diatur.');
+      }
+    }
+
+    function toggleReminder() {
+      const label = document.getElementById('reminderLabel');
+      if (state.reminderTimer) {
+        clearInterval(state.reminderTimer);
+        state.reminderTimer = null;
+        label.textContent = 'Off';
+        toast('Pengingat sholat dimatikan.');
+        return;
+      }
+      if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+      label.textContent = 'On';
+      const times = ['04:45', '12:15', '15:30', '18:15', '19:45'];
+      let lastHit = '';
+      state.reminderTimer = setInterval(() => {
+        const hhmm = new Date().toTimeString().slice(0, 5);
+        if (times.includes(hhmm) && lastHit !== hhmm) {
+          lastHit = hhmm;
+          playDing();
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('Mutabaah Siswa', { body: `Waktu pengingat sholat (${hhmm}).` });
+          }
+        }
+      }, 30000);
+      toast('Pengingat sholat aktif (selama tab terbuka).');
+    }
+
+    // PANEL WALI KELAS
+    function getPin() { return localStorage.getItem(STORAGE_KEYS.pin) || DEFAULT_PIN; }
+
+    function unlockGuru() {
+      if (document.getElementById('pinInput').value.trim() === getPin()) {
+        document.getElementById('pinGate').classList.add('hide');
+        document.getElementById('guruPanel').classList.remove('hide');
+        updateGasAlert();
+        loadRekap();
+      } else {
+        toast('PIN salah. Defaultnya adalah 123456.');
+      }
+    }
+
+    function lockGuru() {
+      document.getElementById('pinInput').value = '';
+      document.getElementById('guruPanel').classList.add('hide');
+      document.getElementById('pinGate').classList.remove('hide');
+    }
+
+    function changePin() {
+      const p = document.getElementById('newPinInput').value.trim();
+      if (p.length < 4) { toast('PIN minimal 4 karakter.'); return; }
+      localStorage.setItem(STORAGE_KEYS.pin, p);
+      document.getElementById('newPinInput').value = '';
+      toast('PIN baru disimpan.');
+    }
+
+    function resetPinDefault() {
+      localStorage.setItem(STORAGE_KEYS.pin, DEFAULT_PIN);
+      toast('PIN direset ke 123456.');
+    }
+
+    async function loadRekap() {
+      const url = getGasUrl();
+      if (!url) {
+        setStatus('rekapStatus', 'warn', 'URL Apps Script belum diatur. Tempel URL Web App di bagian bawah lalu klik <strong>Simpan URL</strong>.');
+        return;
+      }
+      setStatus('rekapStatus', 'warn', 'Mengambil data dari Google Sheet...');
+      try {
+        const res = await fetch(`${url}?action=rekap`, { cache: 'no-store' });
+        const text = await res.text();
+        if (text.trim().startsWith('<')) {
+          setStatus('rekapStatus', 'err', 'Apps Script mengembalikan halaman login HTML. Ubah izin Web App menjadi <strong>Anyone</strong> lalu Deploy ulang.');
+          return;
+        }
+        const data = JSON.parse(text);
+        if (Array.isArray(data.rows)) {
+          state.rekapRows = data.rows;
+        } else if (Array.isArray(data)) {
+          state.rekapRows = data;
+        } else {
+          setStatus('rekapStatus', 'err', 'Format respons JSON dari Apps Script tidak dikenali.');
+          return;
+        }
+        renderRekap();
+        setStatus('rekapStatus', 'ok', `Berhasil memuat <strong>${state.rekapRows.length}</strong> baris dari Sheet.`);
+      } catch (err) {
+        setStatus('rekapStatus', 'err', `Refresh gagal: ${err.message}. Pastikan URL benar & izin Anyone.`);
+      }
+    }
+
+    function renderRekap() {
+      const kls = document.getElementById('filterKelas').value;
+      const nama = document.getElementById('filterNama').value.trim().toLowerCase();
+      const rows = state.rekapRows.filter(r =>
+        (!kls || String(r.kelas || '') === kls) &&
+        (!nama || String(r.nama || '').toLowerCase().includes(nama))
+      );
+      document.getElementById('rekapBody').innerHTML = rows.length
+        ? rows.slice().reverse().map(r => `
+            <tr>
+              <td>${esc(r.tanggal || r.timestamp || '')}</td>
+              <td>${esc(r.nama || '')}</td>
+              <td>${esc(r.kelas || '')}</td>
+              <td>${esc(r.sholat ?? '')}</td>
+              <td>${esc(r.jamaah ?? '')}</td>
+              <td>${esc(r.kegiatan ?? '')}</td>
+              <td>${esc(r.rincianSholat || '-')}</td>
+              <td>${esc(r.totalPoin ?? r.poinPeriode ?? '')}</td>
+              <td>${esc(r.catatan || '')}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="9">Tidak ada data yang cocok dengan filter saat ini.</td></tr>';
+    }
+
+    function exportCSV() {
+      if (!state.rekapRows.length) {
+        toast('Belum ada data untuk diekspor.');
+        return;
+      }
+      const headers = ['tanggal','nama','kelas','periode','sholat','jamaah','kegiatan','poinPeriode','totalPoin','rincianSholat','catatan'];
+      const lines = [headers.join(',')];
+      state.rekapRows.forEach(r => {
+        lines.push(headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'rekap-mutabaah-mtsn3.csv';
+      a.click();
+    }
+
+    buildFormControls();
+    loadChat(false);
+    setInterval(() => loadChat(true), 30000);
+  </script>
+</body>
+</html>
